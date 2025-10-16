@@ -1,0 +1,23 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Habits" %>
+
+<h1>Habits</h1>
+
+<div id="habits">
+<table> 
+  <% @habits.each do |habit| %>
+    <tr>
+      <td>
+        <%= render habit %>
+      </td>
+      <td>
+        <%= link_to "Show this habit", habit %>
+      </td>
+    </td>
+    </tr>
+  <% end %>
+  </table>
+</div>
+
+<%= link_to "New habit", new_habit_path %>

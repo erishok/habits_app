@@ -1,0 +1,37 @@
+<%= form_with(model: habit) do |form| %>
+  <% if habit.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(habit.errors.count, "error") %> prohibited this habit from being saved:</h2>
+
+      <ul>
+        <% habit.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :target_days, style: "display: block" %>
+    <%= form.number_field :target_days %>
+  </div>
+
+  <div>
+    <%= form.label :current_days, style: "display: block" %>
+    <%= form.number_field :current_days %>
+  </div>
+
+  <div>
+    <%= form.label :last_checkin, style: "display: block" %>
+    <%= form.date_field :last_checkin %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
